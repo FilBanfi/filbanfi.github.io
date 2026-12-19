@@ -13,11 +13,11 @@
     "pinned": true,
     "extraPages": [
       {
-        "file": "authenticity.md",
+        "file": "AUTHENTICITY.md",
         "title": "Authenticity"
       },
       {
-        "file": "privacy.md",
+        "file": "PRIVACY.md",
         "title": "Privacy Policy"
       }
     ],
