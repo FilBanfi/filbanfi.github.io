@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysUp - FilBanfi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@10..48,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="../index.html" class="logo">
+                <img src="https://avatars.githubusercontent.com/FilBanfi" alt="FilBanfi">
+                FilBanfi
+            </a>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects.html">Projects</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="project-page">
+            <a href="../projects.html" class="back-link">← All projects</a>
+            <div class="project-header">
+                <img src="sysup-logo.webp" alt="SysUp logo" onerror="this.style.display='none'">
+                <h1>SysUp</h1>
+            </div>
+            
+            <div class="tags">
+                <span class="badge badge-stability" title="Stability: Alpha">A</span>
+                <span class="badge badge-maintenance" title="Maintenance: Active">A</span>
+                <span class="badge">Bash</span>
+            </div>
+            <article class="readme-content"><h1>SysUp</h1>
+<p><img src="https://img.shields.io/badge/version-0.4.0-blue" alt="Version"> <img src="https://img.shields.io/badge/license-GPL--3.0-green" alt="License"> <img src="https://img.shields.io/badge/language-Shell-red" alt="Language"></p>
+<p><strong>Modular system updater for Unix-like systems.</strong></p>
+<p>SysUp is a lightweight, transparent, and highly customizable system updater. Unlike tools that auto-detect and blindly execute updates, <code>sysup</code> gives you absolute control: you decide exactly which modules run, in what order, and you can easily write your own modules to update any obscure CLI tool, custom GitHub script, or personal workflow.</p>
+<hr>
+<h2>Installation</h2>
+<p>Clone the repository and run the installer:</p>
+<pre><code class="language-bash">git clone https://github.com/filbanfi/sysup.git
+cd sysup
+bash install.sh
+</code></pre>
+<p><em>Note: macOS and OpenBSD users must install <code>flock</code> first (<code>brew install flock</code> or <code>pkg_add flock</code>).</em></p>
+<hr>
+<h2>Quick Start</h2>
+<ol>
+<li><strong>Install a module</strong> (e.g., <code>dnf</code>):</li>
+</ol>
+<pre><code class="language-bash">   sysup-install dnf
+</code></pre>
+<p><em>(This downloads the module and enables it automatically. Use <code>--disable</code> if you only want to download it).</em>
+2. <strong>Check the order</strong> by editing <code>~/.local/share/sysup/plugin.conf</code>. The line order determines the execution order.
+3. <strong>Run the updater</strong>:</p>
+<pre><code class="language-bash">   sysup
+</code></pre>
+<p>For a complete list of commands, configuration rules, and troubleshooting, run:</p>
+<pre><code class="language-bash">sysup-help
+</code></pre>
+<hr>
+<h2>Why SysUp?</h2>
+<ul>
+<li><strong>Total Transparency:</strong> Every module is a short, readable shell script. No compiled binaries, no hidden logic. You know exactly what will run with elevated privileges.</li>
+<li><strong>Absolute Control:</strong> Execution order is defined strictly by the line order in <code>plugin.conf</code>. No hardcoded sequences.</li>
+<li><strong>Infinitely Extensible:</strong> Write your own <code>.sh</code> module to update a niche tool, a personal script, or a specific repository, and drop it in the <code>modules/</code> directory. No compilation or complex PR process required.</li>
+<li><strong>Minimal Footprint:</strong> The core is just a few kilobytes of shell scripts, compared to multi-megabyte compiled binaries. Modules are downloaded on-demand, keeping your disk usage negligible.</li>
+</ul>
+<hr>
+<h2>Comparison: SysUp vs topgrade</h2>
+<p><a href="https://github.com/topgrade-rs/topgrade">topgrade</a> is a mature tool that solves the same problem with auto-detection and a massive built-in scope. <code>sysup</code> takes the opposite design philosophy:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Feature</th>
+<th align="left">topgrade</th>
+<th align="left">sysup</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Implementation</strong></td>
+<td align="left">Compiled Rust binary (several MBs)</td>
+<td align="left">Plain, readable Shell scripts (few KBs)</td>
+</tr>
+<tr>
+<td align="left"><strong>Execution Order</strong></td>
+<td align="left">Hardcoded (with limited <code>first</code>/<code>last</code> overrides)</td>
+<td align="left">Fully customizable via <code>plugin.conf</code> line order</td>
+</tr>
+<tr>
+<td align="left"><strong>Extensibility</strong></td>
+<td align="left">Requires Rust knowledge and a PR to the main repo</td>
+<td align="left">Write a 10-line <code>.sh</code> script, no compilation needed</td>
+</tr>
+<tr>
+<td align="left"><strong>Transparency</strong></td>
+<td align="left">Logic is hidden behind compiled code</td>
+<td align="left">Every command executed is visible in the module file</td>
+</tr>
+<tr>
+<td align="left"><strong>Scope</strong></td>
+<td align="left">Massive auto-detection of hundreds of tools</td>
+<td align="left">Explicit, on-demand modules (keeps the system lean)</td>
+</tr>
+<tr>
+<td align="left"><strong>Custom Scripts</strong></td>
+<td align="left">Limited to TOML command hooks</td>
+<td align="left">First-class citizens (just add your own module)</td>
+</tr>
+<tr>
+<td align="left"><strong>Disk Usage</strong></td>
+<td align="left">Heavy binary + dependencies</td>
+<td align="left">Negligible, downloads only what you enable</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Platform Support</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Status</th>
+<th align="left">Platforms</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Supported &amp; Tested</strong></td>
+<td align="left">Linux (Debian/Ubuntu, Fedora, Arch)</td>
+</tr>
+<tr>
+<td align="left"><strong>Supported &amp; Untested</strong></td>
+<td align="left">Linux (Gentoo, NixOS, Alpine, Void), macOS, BSD (FreeBSD, OpenBSD, NetBSD), WSL</td>
+</tr>
+<tr>
+<td align="left"><strong>Unsupported</strong></td>
+<td align="left">Windows (native), non-POSIX environments</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Module Submission</h2>
+<p>Want to add a new module or update an existing one? Send your <code>.sh</code> script to <strong><a href="mailto:filbanfi@hotmail.com">filbanfi@hotmail.com</a></strong> with the exact subject line:</p>
+<pre><code class="language-text">SYSUP MODULE SUBMISSION [MODULE NAME]
+</code></pre>
+<p><strong>Module Contract:</strong></p>
+<ul>
+<li>Must be a standalone, non-interactive bash script.</li>
+<li>Must request its own privileges (<code>sudo</code> or <code>doas</code>) internally.</li>
+<li>Must exit with <code>0</code> on success and non-zero on failure.</li>
+<li>Must not contain spaces in the filename.</li>
+</ul>
+<hr>
+<h2>License</h2>
+<p>This project is licensed under the <a href="LICENSE">GPL-3.0 License</a>.</p>
+</article>
+            
+        </section>
+    </main>
+    <footer><p>© 2026 FilBanfi · Open Source & Privacy First</p></footer>
+</body>
+</html>
