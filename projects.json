@@ -8,8 +8,8 @@
     "languages": ["Kotlin"],
     "pinned": true,
     "extraPages": [
-      {"file": "authenticity.md", "title": "Authenticity"},
-      {"file": "privacy.md", "title": "Privacy Policy"}
+      {"file": "AUTHENTICITY.md", "title": "Authenticity"},
+      {"file": "PRIVACY.md", "title": "Privacy Policy"}
     ]
   },
   {
