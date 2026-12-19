@@ -138,7 +138,7 @@ async function run() {
                         try {
                             const md = await fetchText(`https://raw.githubusercontent.com/${p.repo}/${branch}/${ep.file}`);
                             const htmlContent = marked.parse(md);
-                            const fileName = ep.file.replace('.md', '');
+                            const fileName = ep.file.toLowerCase().replace('.md', '');
                             const subPage = buildPageHtml(p.id, `${ep.title} - ${projectName}`, htmlContent, '', '', null, true);
                             fs.writeFileSync(`${subfolder}/${fileName}.html`, subPage);
                             console.log(`  ✅ Generated projects/${p.id}/${fileName}.html`);
