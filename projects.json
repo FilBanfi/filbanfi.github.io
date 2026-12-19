@@ -1,0 +1,33 @@
+[
+  {
+    "id": "walkyourtime",
+    "repo": "FilBanfi/WalkYourTime",
+    "stability": "S",
+    "maintenance": "A",
+    "platforms": ["Android"],
+    "languages": ["Kotlin"],
+    "pinned": true,
+    "extraPages": [
+      {"file": "authenticity.md", "title": "Authenticity"},
+      {"file": "privacy.md", "title": "Privacy Policy"}
+    ]
+  },
+  {
+    "id": "ecopoints",
+    "repo": "FilBanfi/EcoPoints",
+    "stability": "S",
+    "maintenance": "D",
+    "platforms": ["Android"],
+    "languages": ["AppInventor"],
+    "pinned": true
+  },
+  {
+    "id": "sysup",
+    "repo": "FilBanfi/SysUp",
+    "stability": "A",
+    "maintenance": "A",
+    "platforms": ["Linux","MacOS","BSD"],
+    "languages": ["Bash"],
+    "pinned": true
+  }
+]

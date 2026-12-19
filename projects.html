@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - FilBanfi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@10..48,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+<img src="https://avatars.githubusercontent.com/FilBanfi" alt="FilBanfi">
+                FilBanfi
+            </a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+    <h1>Projects</h1>
+    <p>A complete list of my projects, from active apps to experimental tools.</p>
+    <hr>
+
+    <input type="text" id="search" placeholder="Search projects..." class="search-bar">
+
+    <div class="filters-bar">
+        <div class="filter-group">
+            <span class="filter-label">Stability</span>
+            <div class="filter-chips" id="stability-filters"></div>
+        </div>
+        <div class="filter-group">
+            <span class="filter-label">Maintenance</span>
+            <div class="filter-chips" id="maintenance-filters"></div>
+        </div>
+        <div class="filter-group">
+            <span class="filter-label">Platform</span>
+            <div class="filter-chips" id="platform-filters"></div>
+        </div>
+        <div class="filter-group">
+            <span class="filter-label">Language</span>
+            <div class="filter-chips" id="lang-filters"></div>
+        </div>
+    </div>
+
+    <table class="project-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Platforms</th>
+                <th>Languages</th>
+            </tr>
+        </thead>
+        <tbody id="project-list"></tbody>
+    </table>
+
+    <div class="legend">
+        <div class="legend-section">
+            <h4>Stability</h4>
+            <div class="legend-item"><strong>A</strong> Alpha (Early stage, experimental)</div>
+            <div class="legend-item"><strong>B</strong> Beta (Under active testing)</div>
+            <div class="legend-item"><strong>S</strong> Stable (Production ready)</div>
+        </div>
+        <div class="legend-section">
+            <h4>Maintenance</h4>
+            <div class="legend-item"><strong>A</strong> Active (Under development)</div>
+            <div class="legend-item"><strong>P</strong> Paused (Temporarily suspended)</div>
+            <div class="legend-item"><strong>D</strong> Deprecated (No longer maintained)</div>
+        </div>
+    </div>
+</section>
+    </main>
+    <footer>
+        <p>© 2026 FilBanfi · Open Source & Privacy First</p>
+    </footer>
+    <script src="projects.js" defer></script>
+</body>
+</html>
