@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "id": "walkyourtime",
+    "repo": "FilBanfi/WalkYourTime",
+    "stability": "S",
+    "maintenance": "A",
+    "platforms": [
+      "Android"
+    ],
+    "languages": [
+      "Kotlin"
+    ],
+    "pinned": true,
+    "extraPages": [
+      {
+        "file": "AUTHENTICITY.md",
+        "title": "Authenticity"
+      },
+      {
+        "file": "PRIVACY.md",
+        "title": "Privacy Policy"
+      }
+    ],
+    "shortDesc": "Turn your steps into screen time. Walk more, use your phone better."
+  },
+  {
+    "id": "ecopoints",
+    "repo": "FilBanfi/EcoPoints",
+    "stability": "S",
+    "maintenance": "D",
+    "platforms": [
+      "Android"
+    ],
+    "languages": [
+      "AppInventor"
+    ],
+    "pinned": true,
+    "shortDesc": ""
+  },
+  {
+    "id": "sysup",
+    "repo": "FilBanfi/SysUp",
+    "stability": "A",
+    "maintenance": "A",
+    "platforms": [
+      "Linux",
+      "MacOS",
+      "BSD"
+    ],
+    "languages": [
+      "Bash"
+    ],
+    "pinned": true,
+    "shortDesc": ""
+  }
+]
