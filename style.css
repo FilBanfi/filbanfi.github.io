@@ -439,3 +439,24 @@ footer { text-align: center; padding: var(--sp-7) var(--sp-6); border-top: 1px s
   .filters-bar { gap: var(--sp-4); }
   .project-table { display: block; overflow-x: auto; }
 }
+
+/* Nascondi il badge light mode di default in dark mode, e viceversa */
+@media (prefers-color-scheme: dark) {
+  .badge-dark { display: inline-block; }
+  .badge-light { display: none; }
+}
+@media (prefers-color-scheme: light) {
+  .badge-dark { display: none; }
+  .badge-light { display: inline-block; }
+}
+
+/* Allineamento perfetto con il tuo footer esistente */
+.visitor-counter-wrapper {
+  display: inline-flex;
+  margin-top: var(--sp-4);
+  opacity: 0.85; /* Leggera sfumatura per non competere con il contenuto principale */
+  transition: opacity var(--dur-component) var(--ease-emphasized);
+}
+.visitor-counter-wrapper:hover {
+  opacity: 1;
+}
