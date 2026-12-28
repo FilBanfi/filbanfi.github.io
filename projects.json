@@ -28,6 +28,15 @@
     "maintenance": "A",
     "platforms": ["Linux","MacOS","BSD"],
     "languages": ["Bash"],
+    "pinned": false
+  }
+  {
+    "id": "discadia",
+    "repo": "FilBanfi/Discadia",
+    "stability": "B",
+    "maintenance": "A",
+    "platforms": ["Linux"],
+    "languages": ["Rust"],
     "pinned": true
   }
 ]
