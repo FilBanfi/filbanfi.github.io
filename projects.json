@@ -29,7 +29,7 @@
     "platforms": ["Linux","MacOS","BSD"],
     "languages": ["Bash"],
     "pinned": false
-  }
+  },
   {
     "id": "discadia",
     "repo": "FilBanfi/Discadia",
