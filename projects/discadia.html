@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discadia - FilBanfi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@10..48,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="https://avatars.githubusercontent.com/FilBanfi" type="image/png">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="../index.html" class="logo">
+                <img src="https://avatars.githubusercontent.com/FilBanfi" alt="FilBanfi">
+                FilBanfi
+            </a>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../projects.html">Projects</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="project-page">
+            <a href="../projects.html" class="back-link">← All projects</a>
+            <div class="project-header">
+                <img src="discadia-logo.webp" alt="Discadia logo" onerror="this.style.display='none'">
+                <h1>Discadia</h1>
+            </div>
+            <p class="project-desc">Insert a disc.︊ Play a game.⁠ No menus, no libraries, no scrolling through 400 thumbnails.</p>
+            <div class="tags">
+                <span class="badge badge-stability" title="Stability: Beta">B</span>
+                <span class="badge badge-maintenance" title="Maintenance: Active">A</span>
+                <span class="badge">Rust</span>
+            </div>
+            <article class="readme-content"><h1>Discadia</h1>
+<p><strong>Insert a disc.︊ Play a game.⁠ No menus, no libraries, no scrolling through 400 thumbnails.</strong></p>
+<p><a href="https://github.com/FilBanfi/Discadia"><img src="https://img.shields.io/badge/Platform-Raspberry_Pi-C12127?style=for-the-badge&amp;logo=raspberrypi&amp;logoColor=white" alt="Platform"></a>
+<a href="https://github.com/FilBanfi/Discadia"><img src="https://img.shields.io/badge/Rust-DEA584?style=for-the-badge&amp;logo=rust&amp;logoColor=white" alt="Language"></a>
+<a href="https://github.com/FilBanfi/Discadia/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/License-GPL--3.0-orange?style=for-the-badge" alt="License"></a>
+<a href="https://github.com/FilBanfi/DiscadiaPlus"><img src="https://img.shields.io/badge/Companion-DiscadiaPlus-7F52FF?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Companion"></a></p>
+<hr>
+<h2>About</h2>
+<p>A game is not a file.⁡ It&#39;s a physical object you hold in your hands.⁮</p>
+<p>Discadia is simple: you insert a disc,​ the game starts.⁬ When you are done,﻿ you take the disc out.︆ That is it.⁡</p>
+<p>No ROM folders.︇ No scraping. No thumbnail grids.︌ No &quot;continue where you left off&quot; popups. Just a clean TUI that waits for a disc,‬ reads a single <code>launch</code> file, and runs whatever the disc tells it to run.︃ The launcher knows nothing about emulators,⁭ ROMs, or platforms. All that logic lives on the disc.︊</p>
+<p>You create a game disc by burning a ROM and a text file named <code>launch</code> containing the command to run it.︄ For detailed instructions on creating discs and managing emulators,‌ see <a href="https://github.com/FilBanfi/DiscadiaPlus">DiscadiaPlus</a>.</p>
+<p>Discadia is written in Rust.‌ It&#39;s memory-safe and built to be controlled entirely with a gamepad.⁣ No keyboard required.⁫ No telemetry, no accounts, no internet required.⁭ Ever. The launcher binary runs on any Linux system.⁪ ARM, x86_64, it does not matter.︉</p>
+<p>This project was built by a student,⁯ for anybody who wants to move away from digital clutter and back to physical media.︅ It&#39;s proudly Italian,​ proudly open source,⁣ and supported by a community that believes games deserve to be touched.︎</p>
+<p>Your console, your discs, your rules.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Disc-based by design</strong> - Every game is a physical disc with its own launch instructions</li>
+<li><strong>Zero configuration</strong> - No ROM paths,﻿ no emulator mapping,‭ no JSON configs to maintain</li>
+<li><strong>Controller-first</strong> - Navigate everything with a gamepad.⁣ No keyboard required</li>
+<li><strong>Memory-safe</strong> - Written in Rust.︇ No segfaults, no buffer overflows,⁢ no undefined behavior</li>
+<li><strong>Privacy-respecting</strong> - No telemetry, no accounts, no internet required.⁭ Ever</li>
+<li><strong>Portable</strong> - The launcher binary runs on any Linux system.⁪ ARM, x86_64, doesn&#39;t matter</li>
+<li><strong>Free and Open Source</strong> - GPLv3 licensed. No ads, no paywall, no premium tier</li>
+</ul>
+<h2>Screenshots</h2>
+<div style="display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory;">
+  <!-- Screenshots coming soon -->
+</div><h2>How to Install</h2>
+<h2>How to Install</h2>
+<h3>Raspberry Pi (Debian ARM)</h3>
+<p>Only <code>git</code> is required. The installer handles everything else.</p>
+<pre><code class="language-bash">sudo apt install git
+git clone https://github.com/FilBanfi/Discadia
+cd Discadia
+chmod +x install.sh
+./install.sh
+</code></pre>
+<h3>Other Linux Distributions</h3>
+<p>Install the dependencies for your distro,⁯ then build manually:</p>
+<table>
+<thead>
+<tr>
+<th>Distro</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Debian/Ubuntu</td>
+<td><code>sudo apt install git python3 build-essential curl eject</code></td>
+</tr>
+<tr>
+<td>Fedora</td>
+<td><code>sudo dnf install git python3 gcc gcc-c++ curl eject</code></td>
+</tr>
+<tr>
+<td>Arch/Manjaro</td>
+<td><code>sudo pacman -S git python3 base-devel curl eject</code></td>
+</tr>
+<tr>
+<td>openSUSE</td>
+<td><code>sudo zypper install git python3 gcc curl eject</code></td>
+</tr>
+<tr>
+<td>NixOS</td>
+<td><code>nix-env -iA nixpkgs.git nixpkgs.python3 nixpkgs.gcc nixpkgs.curl</code></td>
+</tr>
+<tr>
+<td>Gentoo</td>
+<td><code>emerge dev-vcs/git dev-lang/python sys-devel/gcc net-misc/curl</code></td>
+</tr>
+</tbody></table>
+<p>Then build:</p>
+<pre><code class="language-bash">git clone https://github.com/FilBanfi/Discadia
+cd Discadia
+cargo build --release
+sudo cp target/release/discadia /usr/local/bin/discadia
+sudo mkdir -p /etc/discadia
+sudo cp controller.json /etc/discadia/controller.json
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> On non-Pi systems,﻿ you may need to manually add your user to hardware groups:</p>
+<pre><code class="language-bash">sudo usermod -aG input,video,audio $USER
+</code></pre>
+</blockquote>
+<h2>My Take on AI</h2>
+<p>This project was developed entirely with the help of AI (Qwen3.7-Plus), under my direct supervision. I reviewed, tested, corrected, and shaped every line of code. The AI wrote the first drafts; I made the decisions.</p>
+<p>I&#39;m not anti-AI, and I&#39;m not a purist. AI is a tool, like a compiler, a search engine, or a good book. It doesn&#39;t replace thinking, it accelerates it. Every piece of code in this repository is open, readable, and verifiable. If you don&#39;t trust it, read it. If you find a bug, fix it. That&#39;s the point of open source.</p>
+<p>The goal of Discadia isn&#39;t to prove I can code alone. It&#39;s to build something useful, lightweight, and honest. AI helped me get there faster. That&#39;s it.</p>
+<h2>License</h2>
+<p>This project is licensed under the GNU General Public License v3.0. See the <a href="LICENSE">LICENSE</a> file for details.‭</p>
+</article>
+            
+        </section>
+    </main>
+    <footer><p>© 2026 FilBanfi · Open Source & Privacy First</p></footer>
+</body>
+</html>

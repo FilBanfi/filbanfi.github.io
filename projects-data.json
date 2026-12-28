@@ -50,7 +50,21 @@
     "languages": [
       "Bash"
     ],
-    "pinned": true,
+    "pinned": false,
     "shortDesc": ""
+  },
+  {
+    "id": "discadia",
+    "repo": "FilBanfi/Discadia",
+    "stability": "B",
+    "maintenance": "A",
+    "platforms": [
+      "Linux"
+    ],
+    "languages": [
+      "Rust"
+    ],
+    "pinned": true,
+    "shortDesc": "Insert a disc.︊ Play a game.⁠ No menus, no libraries, no scrolling through 400 thumbnails."
   }
 ]
